@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lanternfall — Keeper of the Drowned Light</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #070b1e; }
+  #game { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: pointer; }
+  #status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+</style>
+</head>
+<body>
+<canvas id="game" aria-label="Lanternfall, a roguelike deckbuilder: climb the drowned lighthouse, play cards from your hand with Energy, read enemy intents, and choose rooms on the map up to the boss"></canvas>
+<p id="status" role="status" aria-live="polite">Lanternfall: click Begin the Climb, choose a glowing room on the map, click a card then a target, End Turn when your Energy is spent.</p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
