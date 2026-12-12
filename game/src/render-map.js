@@ -6,8 +6,9 @@ const TYPE_COLOR={start:'#39c2b0',battle:'#e4574f',elite:'#9a7bff',rest:'#62c370
 export function renderMap(ctx,run,map,currentId,t){
   backdrop(ctx,t);
   drawHud(ctx,run,'CHOOSE A ROOM');
-  text(ctx,'THE DROWNED STAIR — map of rooms',640,84,32,P.paper);
-  text(ctx,'Every road climbs to the boss. Pick a glowing room; the run ends at the top.',640,114,18,P.dim,'center','normal');
+  text(ctx,'THE DROWNED STAIR — map of rooms',640,78,32,P.paper);
+  // subtitle sits clear above the boss node (centre y=164, r=34, top edge y=130)
+  text(ctx,'Every road climbs to the boss. Pick a glowing room; the run ends at the top.',640,106,17,P.dim,'center','normal');
   const cur=map.nodes[currentId];
   // tower silhouette behind nodes
   ctx.fillStyle='rgba(20,27,61,.72)';rr(ctx,372,138,536,606,26);ctx.fill();
@@ -27,7 +28,9 @@ export function renderMap(ctx,run,map,currentId,t){
     ctx.beginPath();ctx.arc(n.x,n.y,r,0,7);ctx.fill();
     ctx.strokeStyle=isCur?'#ffffff':'#0b1026';ctx.lineWidth=isCur?5:3;ctx.stroke();
     text(ctx,n.done?'✓':NODE_ICON[n.type],n.x,n.y+1,n.type==='boss'?34:27,'#ffffff');
-    text(ctx,NODE_LABEL[n.type],n.x,n.type==='boss'?n.y-r-14:n.y+r+11,14,n.done?'#8fe388':isNext?'#ffdf8a':P.dim);
+    // boss label goes beside its node: above it would land on the subtitle line
+    if(n.type==='boss')text(ctx,NODE_LABEL[n.type],n.x+r+12,n.y,15,'#ff8a80','left');
+    else text(ctx,NODE_LABEL[n.type],n.x,n.y+r+11,14,n.done?'#8fe388':isNext?'#ffdf8a':P.dim);
     if(isCur)text(ctx,'YOU ▸',n.x-r-14,n.y,16,'#ffffff','right');
   }
   // legend
